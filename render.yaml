@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: amfbot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: REQUIRED_CHANNEL
+        sync: false
+      - key: REQUIRED_CHANNEL_LINK
+        sync: false
+      - key: SUPPORT_LINK
+        sync: false
