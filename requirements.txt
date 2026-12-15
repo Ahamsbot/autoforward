@@ -1,0 +1,7 @@
+# Do NOT install both pyrogram and kurigram - they share the same "pyrogram" package name.
+kurigram
+tgcrypto
+uvloop
+motor>=3.3,<3.8
+aiohttp>=3.9
+python-dotenv
