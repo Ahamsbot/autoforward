@@ -7292,9 +7292,9 @@ async def set_commands(bot, admin_ids=()) -> None:
     for scope in scopes:
         for lang in langs:
             try:
-        await ctx.client.delete_bot_commands(scope=BotCommandScopeChat(ctx.uid))
-    except Exception:
-        pass
+                await bot.delete_bot_commands(scope=scope, language_code=lang)
+            except Exception:
+                pass
     for scope in (BotCommandScopeDefault(), BotCommandScopeAllPrivateChats()):
         try:
             await bot.set_bot_commands(cmds, scope=scope)
