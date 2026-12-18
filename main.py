@@ -7164,8 +7164,9 @@ import logging
 import os
 
 from pyrogram import enums
-from pyrogram.types import (BotCommand, BotCommandScopeAllPrivateChats, BotCommandScopeDefault, InlineKeyboardButton,
-                            KeyboardButton, ReplyKeyboardMarkup)
+from pyrogram.types import (BotCommand, BotCommandScopeAllChatAdministrators, BotCommandScopeAllGroupChats,
+                            BotCommandScopeAllPrivateChats, BotCommandScopeChat, BotCommandScopeDefault,
+                            InlineKeyboardButton, KeyboardButton, ReplyKeyboardMarkup)
 
 from utils import cleanup
 from utils.fonts import small
@@ -7281,8 +7282,19 @@ async def my_detail(ctx):
     await ctx.show("My Profile", body, kb([btn("🔄 Refresh", "me", "PRIMARY")], *extra, nav()))
 
 
-async def set_commands(bot) -> None:
+async def set_commands(bot, admin_ids=()) -> None:
     cmds = [BotCommand(name, text) for name, text in COMMANDS]
+    langs = ("", "en", "hi", "ru", "es", "ar", "pt", "id")
+    # purani list kisi bhi scope / language mein ho sakti hai: pehle sab saaf karo
+    scopes = [BotCommandScopeDefault(), BotCommandScopeAllPrivateChats(),
+              BotCommandScopeAllGroupChats(), BotCommandScopeAllChatAdministrators()]
+    scopes += [BotCommandScopeChat(uid) for uid in admin_ids]
+    for scope in scopes:
+        for lang in langs:
+            try:
+        await ctx.client.delete_bot_commands(scope=BotCommandScopeChat(ctx.uid))
+    except Exception:
+        pass
     for scope in (BotCommandScopeDefault(), BotCommandScopeAllPrivateChats()):
         try:
             await bot.set_bot_commands(cmds, scope=scope)
@@ -7400,7 +7412,7 @@ async def run() -> None:
         dispatcher = Dispatcher(bot, repo, cfg, limiter, sessions)
         scheduler.register("dispatch", dispatcher.on_slot)
         await bot.start()
-        await start_menu.set_commands(bot)
+        await start_menu.set_commands(bot, cfg.admin_ids)
         cleaner = cleanup.Cleaner(bot, database)
         cleanup.instance = cleaner
         await cleaner.start()
