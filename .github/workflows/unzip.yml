@@ -1,0 +1,25 @@
+name: Install modular project
+on:
+  push:
+    branches: [modular]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          [ -f forwarder_project.zip ] || { echo "no zip"; exit 0; }
+          mkdir -p /tmp/keep
+          cp .env.example .gitignore /tmp/keep/ 2>/dev/null || true
+          rm -rf core
+          unzip -o forwarder_project.zip
+          rm forwarder_project.zip
+          cp /tmp/keep/.env.example /tmp/keep/.gitignore . 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Modular project" || true
+          git push
