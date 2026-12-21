@@ -30,7 +30,7 @@ PROMPTS = {
 async def notify_admins(ctx, payment_id):
     text = f"💎 <b>Premium request</b>\nUser ID: <code>{ctx.uid}</code>"
     markup = kb([btn("✅ Approve", f"pok:{payment_id}"), btn("❌ Reject", f"pno:{payment_id}")])
-    for admin in ctx.cfg.admin_ids:
+    for admin in ctx.tuple(ctx.cfg.admin_ids)
         try:
             await send(ctx.client, admin, text, markup, track=False)  # pending request must stay
         except Exception as e:  # admin never started the bot
