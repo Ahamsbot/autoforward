@@ -1,14 +1,12 @@
-# Do NOT install both pyrogram and kurigram - they share the same "pyrogram" package name.
-kurigram
-tgcrypto-pyrofork==1.2.7
-pymongo>=4.13
-aiohttp>=3.9
+# Python 3.11+
+kurigram>=2.2.0        # Pyrogram fork. Needed for coloured buttons. Do NOT also install "pyrogram".
+tgcrypto               # faster Telegram encryption (optional but recommended)
+pymongo>=4.9           # includes bson. Do NOT install the separate "bson" package.
 python-dotenv
-tzdata
-# Media FX (blur / watermark)
+aiohttp
+Pillow
 numpy
-opencv-python-headless<5
-pillow
-nudenet
-onnxruntime
-static-ffmpeg
+opencv-python-headless
+# Only for Media FX blur (face / private / body). Installed on demand by the bot if missing:
+# nudenet
+# onnxruntime
