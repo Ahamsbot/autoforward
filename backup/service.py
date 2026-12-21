@@ -134,7 +134,7 @@ class BackupService:
             self.spawn(self.run(auto=True))
 
     async def tell_admins(self, text: str) -> None:
-        for admin in self.cfg.admin_ids:
+        for admin in tuple(self.cfg.admin_ids)
             try:
                 await self.bot.send_message(admin, text, parse_mode=enums.ParseMode.DISABLED)
             except Exception:
