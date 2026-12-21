@@ -12,7 +12,7 @@ class Config:
     bot_token: str
     mongo_uri: str
     db_name: str
-    admin_ids: frozenset
+    admin_ids: set
     port: int
     log_level: str
     premium_price: str
@@ -31,7 +31,7 @@ def load() -> Config:
     if missing:
         raise SystemExit("Missing in .env: " + ", ".join(missing))
     try:
-        admins = frozenset(int(x) for x in os.environ["ADMIN_IDS"].replace(" ", "").split(",") if x)
+        admins = set(int(x) for x in os.environ["ADMIN_IDS"].replace(" ", "").split(",") if x)
         return Config(
             api_id=int(os.environ["API_ID"]), api_hash=os.environ["API_HASH"],
             bot_token=os.environ["BOT_TOKEN"], mongo_uri=os.environ["MONGO_URI"],
