@@ -11,6 +11,7 @@ import signal
 from pyrogram import Client, enums
 
 import config
+from admin import admins
 from converter.gateway import Gateway
 from converter.service import ConverterService
 from converter.sessions import UserSessions
@@ -74,6 +75,7 @@ async def run() -> None:
         backup_svc = BackupService(bot, repo, cfg)
         engine_backup = EngineBackupService(bot, repo, limiter, sessions)
         register_all(bot, repo, cfg, scheduler, media, converter, backup_svc, engine_backup)
+        await admins.load(repo, cfg)
         ingest = Ingest(bot, repo, flow, sessions)
         ingest.install()
         old_sched = OldScheduleService(bot, repo, sessions, ingest)
